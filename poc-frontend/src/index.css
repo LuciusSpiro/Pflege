@@ -1,0 +1,91 @@
+:root {
+  /* Markenfarben aus dem Konzeptpapier (docs/CareConnect_Konzeptpapier_v2(1).docx) */
+  --accent: #1f4e79;
+  --accent-contrast: #ffffff;
+  --highlight: #00695c;
+  --highlight-bg: #e3f2ef;
+
+  --ai: #5b4fc4;
+  --ai-bg: #efecfb;
+
+  --success: #1b7f4d;
+  --success-bg: #e5f6ec;
+  --warn: #9a6b00;
+  --warn-bg: #fff4d9;
+  --danger: #b3261e;
+  --danger-bg: #fdeceb;
+
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --surface-alt: #eef2f6;
+  --border: #d7dce2;
+  --text: #1a2027;
+  --text-muted: #5b6572;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  color-scheme: light dark;
+  font: 16px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #6fa8dc;
+    --accent-contrast: #0c0c0f;
+    --highlight: #4fb3a5;
+    --highlight-bg: #0f2b28;
+
+    --ai: #a99bf0;
+    --ai-bg: #211c3a;
+
+    --success: #7fd6a6;
+    --success-bg: #0f2a1c;
+    --warn: #e3b23c;
+    --warn-bg: #332a0c;
+    --danger: #f3897f;
+    --danger-bg: #3a1a17;
+
+    --bg: #12151a;
+    --surface: #1a1e25;
+    --surface-alt: #20252d;
+    --border: #313640;
+    --text: #e7e9ec;
+    --text-muted: #a2a9b4;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button {
+  font: inherit;
+}
+
+textarea,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+}
+
+table {
+  border-collapse: collapse;
+}

@@ -1,0 +1,966 @@
+/* Layout: Sidebar + Content ------------------------------------------- */
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100svh;
+}
+
+.sidebar {
+  background: var(--surface-alt);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) 0;
+}
+
+.sidebar__brand {
+  padding: 0 var(--space-5) var(--space-5);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.sidebar__brand-name {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.sidebar__brand-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 var(--space-3);
+}
+
+.sidebar__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-left: 3px solid transparent;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 10px var(--space-3);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.sidebar__item:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.sidebar__item--aktiv {
+  background: var(--surface);
+  color: var(--accent);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+
+.sidebar__icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.sidebar__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.app-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.app-main {
+  flex: 1;
+  padding: var(--space-6);
+  max-width: 1200px;
+}
+
+.app-footer {
+  padding: var(--space-3) var(--space-6);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* Shared boxes/hints ---------------------------------------------------- */
+
+.hinweis-box {
+  background: var(--ai-bg);
+  color: var(--text);
+  border: 1px solid var(--ai);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-size: 14px;
+  margin-bottom: var(--space-4);
+}
+
+.hinweis-box--warn {
+  background: var(--warn-bg);
+  border-color: var(--warn);
+}
+
+.hinweis-box--warn p {
+  margin: 0 0 4px;
+}
+
+.hinweis-box--warn p:last-child {
+  margin-bottom: 0;
+}
+
+.hinweis-leer {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Buttons ---------------------------------------------------------------- */
+
+.btn {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+  margin: var(--space-3) 0;
+}
+
+.btn--accept {
+  background: var(--success-bg);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.btn--reject {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn--edit {
+  background: var(--warn-bg);
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.btn--muted {
+  color: var(--text-muted);
+}
+
+/* Patient list ------------------------------------------------------------ */
+
+.patient-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.patient-list__button {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(16, 24, 32, 0.04);
+}
+
+.patient-list__button span {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Dashboard ---------------------------------------------------------------- */
+
+.kennzahlen-grid-dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-4);
+}
+
+.kennzahlen-karte {
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(16, 24, 32, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.kennzahlen-karte--dringend {
+  border-left-color: var(--danger);
+}
+
+.kennzahlen-karte--beobachten {
+  border-left-color: var(--warn);
+}
+
+.kennzahlen-karte__kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.kennzahlen-karte__pflegegrad {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.kennzahlen-karte__laedt {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.kennzahlen-karte__daten {
+  margin: 0;
+  font-size: 13px;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px var(--space-3);
+}
+
+.kennzahlen-karte__daten dt {
+  color: var(--text-muted);
+}
+
+.kennzahlen-karte__daten dd {
+  margin: 0;
+}
+
+.kennzahlen-karte__ueberfaellig {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Patient case shell + tabs ------------------------------------------------- */
+
+.patient-case__zurueck {
+  margin-bottom: var(--space-4);
+}
+
+.patient-case__header h2 {
+  margin: 0 0 2px;
+}
+
+.patient-case__meta {
+  color: var(--text-muted);
+  margin: 0 0 var(--space-4);
+}
+
+.patient-case__biografie {
+  margin: 0 0 var(--space-4);
+  padding-left: 18px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.patient-tabs {
+  display: flex;
+  gap: var(--space-4);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--space-4);
+}
+
+.patient-tabs__item {
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 2px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.patient-tabs__item--aktiv {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.tab-panel__unterueberschrift {
+  margin-top: var(--space-5);
+}
+
+.patient-case__module {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-4) 0;
+}
+
+.patient-case__freigegeben-hinweis {
+  background: var(--highlight-bg);
+  border: 1px solid var(--highlight);
+  color: var(--highlight);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  margin: var(--space-3) 0;
+}
+
+.nba-modul {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(16, 24, 32, 0.04);
+}
+
+.nba-modul--leer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0.65;
+  box-shadow: none;
+}
+
+.nba-modul__kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nba-modul__titel {
+  font-weight: 600;
+}
+
+.nba-modul__einstufung {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.nba-modul__hinweis {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.nba-modul__leer-aktionen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.manuell-badge {
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.manuelle-massnahme-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.manuelle-massnahme-form label,
+.manuelle-massnahme-form__label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.manuelle-massnahme-form textarea,
+.manuelle-massnahme-form input[type='text'] {
+  width: 100%;
+}
+
+.manuelle-massnahme-form__zeittaktung {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.manuelle-massnahme-form__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.manuelle-massnahme-form__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: var(--space-2);
+}
+
+.nba-uebersicht {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.nba-uebersicht__item {
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  background: var(--surface);
+  font-size: 14px;
+}
+
+.nba-uebersicht__einstufung {
+  color: var(--text-muted);
+}
+
+.fehler-hinweis {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  margin-bottom: var(--space-3);
+}
+
+/* Kennzahlen (Übersicht-Tab) ------------------------------------------------- */
+
+.kennzahlen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+
+.kennzahlen-grid__item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kennzahlen-grid__label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.kennzahlen-grid__wert {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kennzahlen-grid__wert--leer {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.kennzahlen-grid__badge {
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-weight: 600;
+}
+
+.kennzahlen-grid__badge--danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* AI badge ------------------------------------------------------------------ */
+
+.ai-badge {
+  background: var(--ai-bg);
+  color: var(--ai);
+  border: 1px solid var(--ai);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Suggestion card ------------------------------------------------------------ */
+
+.suggestion-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  background: var(--bg);
+}
+
+.suggestion-card--angenommen,
+.suggestion-card--geaendert {
+  border-color: var(--success);
+}
+
+.suggestion-card--abgelehnt {
+  border-color: var(--danger);
+  opacity: 0.85;
+}
+
+.suggestion-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.suggestion-card__modul {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.suggestion-card__massnahme {
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.suggestion-card__meta {
+  margin: 0 0 10px;
+  font-size: 13px;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 10px;
+}
+
+.suggestion-card__meta dt {
+  color: var(--text-muted);
+}
+
+.suggestion-card__meta dd {
+  margin: 0;
+}
+
+.suggestion-card__konfidenz {
+  font-style: italic;
+}
+
+.suggestion-card__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.suggestion-card__form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.suggestion-card__form textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.suggestion-card__form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.suggestion-card__entschieden {
+  font-size: 13px;
+}
+
+.suggestion-card__fachkraft-begruendung {
+  color: var(--text-muted);
+  margin: 6px 0 0;
+}
+
+.status-pill {
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-pill--angenommen,
+.status-pill--geaendert {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.status-pill--abgelehnt {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* Ampel ---------------------------------------------------------------------- */
+
+.ampel-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  margin-right: 12px;
+}
+
+.ampel-dot__circle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.ampel-dot--gruen .ampel-dot__circle {
+  background: var(--success);
+}
+
+.ampel-dot--gelb .ampel-dot__circle {
+  background: var(--warn);
+}
+
+.ampel-dot--rot .ampel-dot__circle {
+  background: var(--danger);
+}
+
+/* MDK panel ------------------------------------------------------------------ */
+
+.mdk-panel {
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-4);
+}
+
+.mdk-panel__summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+
+.mdk-panel__timestamp {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.mdk-panel__liste {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.mdk-panel__item {
+  display: flex;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  background: var(--surface);
+}
+
+.mdk-panel__item p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Kategorie pill (Pflegebericht) --------------------------------------------- */
+
+.kategorie-pill {
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.kategorie-pill--beobachtung {
+  background: var(--ai-bg);
+  color: var(--ai);
+}
+
+.kategorie-pill--medikation {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.kategorie-pill--mobilitaet,
+.kategorie-pill--ernaehrung {
+  background: var(--highlight-bg);
+  color: var(--highlight);
+}
+
+/* Pflegebericht --------------------------------------------------------------- */
+
+.pflegebericht-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.pflegebericht-form__zeile {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.pflegebericht-form__zeile > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pflegebericht-form label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.pflegebericht-form textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.pflegebericht-liste {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.pflegebericht-liste__item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: var(--space-3) var(--space-4);
+}
+
+.pflegebericht-liste__kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.pflegebericht-liste__zeit {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.pflegebericht-liste__text {
+  margin: 0 0 4px;
+}
+
+.pflegebericht-liste__ersteller {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Medikamentenplan ------------------------------------------------------------ */
+
+.medikamentenplan-tab__kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.medikamentenplan-tab__kuerzel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.medikamentenplan-tab__kuerzel label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.medikamentenplan-tab__kuerzel input {
+  width: 90px;
+}
+
+.medikamentenplan-tabelle-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.medikamentenplan-tabelle {
+  width: 100%;
+  font-size: 14px;
+}
+
+.medikamentenplan-tabelle th,
+.medikamentenplan-tabelle td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.medikamentenplan-tabelle th {
+  background: var(--surface-alt);
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.medikamentenplan-tabelle tr:last-child td {
+  border-bottom: none;
+}
+
+.medikamentenplan-tabelle__dosis {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.medikamentenplan-tabelle__leer {
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.medikamentenplan-tabelle__verabreicht {
+  color: var(--success);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Audit log -------------------------------------------------------------------- */
+
+.audit-log {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.audit-log__item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  background: var(--surface);
+}
+
+.audit-log__zeile {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.audit-log__typ {
+  font-weight: 600;
+}
+
+.audit-log__zeit,
+.audit-log__akteur {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.audit-log pre {
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  overflow-x: auto;
+  font-size: 12px;
+}
+
+/* Settings ---------------------------------------------------------------------- */
+
+.settings-view {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 480px;
+}
+
+.settings-view label {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.settings-view__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.settings-view__gespeichert {
+  color: var(--success);
+  font-size: 13px;
+}
+
+.settings-view__status {
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.settings-view__status--ok {
+  color: var(--success);
+}
+
+.settings-view__status--fehler {
+  color: var(--danger);
+}
